@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import {
-  Activity,
   ArrowLeft,
   Download,
   Loader2,
@@ -84,7 +83,7 @@ export function ProjectDetailPage() {
     },
     onSuccess: (pred) => {
       if (pred) {
-        setActionMsg(`Baseline risk score updated: ${pred.risk_score}/100 (${pred.risk_level}).`);
+        setActionMsg(`Risk score updated: ${pred.risk_score}/100 (${pred.risk_level}).`);
       }
       void queryClient.invalidateQueries({ queryKey: ["project-detail", activeOrganizationId, projectId] });
       void queryClient.invalidateQueries({ queryKey: ["project-predictions", activeOrganizationId, projectId] });
@@ -134,7 +133,7 @@ export function ProjectDetailPage() {
     URL.revokeObjectURL(url);
   };
 
-  if (projectQuery.isLoading) return <LoadingState message="Loading project execution detail..." />;
+  if (projectQuery.isLoading) return <LoadingState message="Loading project details..." />;
   if (projectQuery.isError) return <ErrorState message={getApiErrorMessage(projectQuery.error)} onRetry={() => void projectQuery.refetch()} />;
 
   const project = projectQuery.data;
@@ -175,7 +174,7 @@ export function ProjectDetailPage() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
             >
               {predictMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Zap className="h-3.5 w-3.5" />}
-              Run Baseline Prediction
+              Assess Risk
             </button>
           </Can>
           <Can permission="risks:predict">
@@ -239,13 +238,12 @@ export function ProjectDetailPage() {
           <p className="mt-1 text-xs text-rose-600">{project.overdue_tasks_count} past due date</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-semibold uppercase text-slate-500">Scoring Engine</p>
-          <p className="mt-2 text-lg font-bold">
+          <p className="text-xs font-semibold uppercase text-slate-500">Risk Score</p>
+          <p className="mt-2 text-2xl font-bold">
             {latestPred ? `${latestPred.risk_score}/100` : "Unscored"}
           </p>
-          <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-500">
-            <Activity className="h-3 w-3 text-blue-500" />
-            {latestPred ? `${latestPred.model_version} (${latestPred.is_ml_model ? "ML" : "Heuristic"})` : "Run prediction"}
+          <p className="mt-1 text-xs text-slate-500">
+            {latestPred ? `${latestPred.risk_level} risk level` : "Not assessed yet"}
           </p>
         </div>
       </div>
@@ -253,9 +251,9 @@ export function ProjectDetailPage() {
       {/* Risk Drivers & Recommendations */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="text-base font-semibold">Baseline Risk Factor Contributions</h2>
+          <h2 className="text-base font-semibold">Risk Drivers</h2>
           <p className="mb-3 text-xs text-slate-500">
-            Feature telemetry impacts (positive values increase predicted delay probability).
+            Key factors affecting this project&apos;s delivery timeline.
           </p>
           {latestPred && latestPred.risk_drivers.length > 0 ? (
             <>
@@ -264,7 +262,7 @@ export function ProjectDetailPage() {
                 {latestPred.risk_drivers.slice(0, 4).map((d) => (
                   <li key={d.feature_name} className="flex items-start justify-between gap-2 rounded-lg bg-slate-50 p-2 dark:bg-slate-800/50">
                     <div>
-                      <span className="font-mono font-semibold">{d.feature_name}</span>
+                      <span className="font-semibold capitalize">{d.feature_name.replace(/_/g, " ")}</span>
                       <p className="text-slate-500 dark:text-slate-400">{d.explanation}</p>
                     </div>
                     <span className={`font-semibold ${d.contribution_score >= 0 ? "text-rose-600" : "text-emerald-600"}`}>
@@ -275,13 +273,13 @@ export function ProjectDetailPage() {
               </ul>
             </>
           ) : (
-            <p className="py-8 text-center text-sm text-slate-500">No baseline assessment recorded yet.</p>
+            <p className="py-8 text-center text-sm text-slate-500">No risk assessment recorded yet.</p>
           )}
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-base font-semibold">Mitigation Recommendations</h2>
-          <p className="mb-3 text-xs text-slate-500">Auditable remediation actions derived from project signals.</p>
+          <p className="mb-3 text-xs text-slate-500">Suggested actions based on current project risks.</p>
           {(recsQuery.data || []).length === 0 ? (
             <p className="py-8 text-center text-sm text-slate-500">No open mitigation recommendations.</p>
           ) : (
@@ -373,7 +371,7 @@ export function ProjectDetailPage() {
                 <option value="">Select org member...</option>
                 {(orgMembersQuery.data || []).map((m) => (
                   <option key={m.user_id} value={m.user_id}>
-                    {m.full_name} ({m.role_name})
+                    {m.full_name} ({m.role_name.replace(/_/g, " ")})
                   </option>
                 ))}
               </select>
@@ -404,8 +402,8 @@ export function ProjectDetailPage() {
                   <p className="font-medium text-slate-900 dark:text-white">{pm.full_name}</p>
                   <p className="text-slate-500">{pm.email}</p>
                 </div>
-                <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] dark:bg-slate-800">
-                  {pm.project_role}
+                <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium dark:bg-slate-800">
+                  {pm.project_role.replace(/_/g, " ")}
                 </span>
               </li>
             ))}

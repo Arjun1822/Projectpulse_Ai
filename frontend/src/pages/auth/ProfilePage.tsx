@@ -36,7 +36,7 @@ export function ProfilePage() {
     try {
       await updateProfileApi(values);
       await refreshAuthState();
-      setSavedNotice("Account profile updated in MySQL.");
+      setSavedNotice("Account profile updated.");
     } catch (err) {
       setErrorNotice(getApiErrorMessage(err));
     }
@@ -47,7 +47,7 @@ export function ProfilePage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Account Profile</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Manage your identity and review server-verified RBAC roles & permissions.
+          Manage your profile details and review your workspace access.
         </p>
       </div>
 
@@ -126,7 +126,7 @@ export function ProfilePage() {
                   {memberships.map((m) => (
                     <tr key={m.organization_id}>
                       <td className="py-2.5 font-medium">{m.organization_name}</td>
-                      <td className="py-2.5 font-mono text-xs">{m.role_name}</td>
+                      <td className="py-2.5 text-xs font-medium">{m.role_name.replace(/_/g, " ")}</td>
                       <td className="py-2.5 text-xs uppercase text-emerald-600">{m.status}</td>
                     </tr>
                   ))}
@@ -137,10 +137,10 @@ export function ProfilePage() {
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold">Effective Permissions ({permissions.size})</h2>
+              <h2 className="text-base font-semibold">Workspace Permissions ({permissions.size})</h2>
               <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                 <Shield className="h-3.5 w-3.5" />
-                {currentRole || "None"}
+                {currentRole ? currentRole.replace(/_/g, " ") : "Member"}
               </span>
             </div>
             <div className="mt-4 flex flex-wrap gap-1.5">

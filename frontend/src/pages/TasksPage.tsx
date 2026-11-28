@@ -74,7 +74,7 @@ export function TasksPage() {
     },
     onSuccess: () => {
       setTitle("");
-      setFeedback("Task saved to backend.");
+      setFeedback("Task created.");
       void queryClient.invalidateQueries({ queryKey: ["org-tasks", activeOrganizationId] });
       void queryClient.invalidateQueries({ queryKey: ["dashboard-summary", activeOrganizationId] });
     },

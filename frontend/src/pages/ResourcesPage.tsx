@@ -52,7 +52,7 @@ export function ResourcesPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Resource Capacity Management</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Identify over-allocated contributors (&gt;100% capacity) contributing to schedule slippage risk.
+          Monitor team workload and identify over-allocated contributors (&gt;100% capacity).
         </p>
       </div>
 
@@ -118,10 +118,11 @@ export function ResourcesPage() {
       ) : resourcesQuery.isError ? (
         <ErrorState message={getApiErrorMessage(resourcesQuery.error)} onRetry={() => void resourcesQuery.refetch()} />
       ) : (resourcesQuery.data || []).length === 0 ? (
-        <EmptyState title="No resource records found" description="Add contributor capacity allocations to feed team_capacity_ratio telemetry." />
+        <EmptyState title="No resource records found" description="Add contributor capacity allocations to track team utilization across projects." />
       ) : (
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-950">
               <tr>
                 <th className="px-4 py-3">Contributor</th>
@@ -159,6 +160,7 @@ export function ResourcesPage() {
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

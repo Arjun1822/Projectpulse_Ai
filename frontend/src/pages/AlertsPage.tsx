@@ -37,7 +37,7 @@ export function AlertsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Early Warning Alerts</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Deduplicated rule-based and baseline risk warnings across monitored projects.
+            Active schedule and delivery risk warnings across monitored projects.
           </p>
         </div>
         <div className="flex gap-2">
@@ -67,11 +67,11 @@ export function AlertsPage() {
       </div>
 
       {alertsQuery.isLoading ? (
-        <LoadingState message="Loading early warnings..." />
+        <LoadingState message="Loading alerts..." />
       ) : alertsQuery.isError ? (
         <ErrorState message={getApiErrorMessage(alertsQuery.error)} onRetry={() => void alertsQuery.refetch()} />
       ) : (alertsQuery.data || []).length === 0 ? (
-        <EmptyState title="No alerts matched filters" description="All filtered risk thresholds are currently clear." />
+        <EmptyState title="No alerts matched filters" description="No active alerts match the selected filters." />
       ) : (
         <div className="space-y-3">
           {alertsQuery.data!.map((a) => (
@@ -83,9 +83,6 @@ export function AlertsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusBadge value={a.severity} />
                   <StatusBadge value={a.status} />
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] dark:bg-slate-800">
-                    {a.rule_code}
-                  </span>
                 </div>
                 <h3 className="text-base font-semibold text-slate-900 dark:text-white">{a.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300">{a.description}</p>

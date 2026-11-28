@@ -1,7 +1,7 @@
 import React from "react";
 import { AlertTriangle, Inbox, Loader2, RefreshCw } from "lucide-react";
 
-export function LoadingState({ message = "Loading workspace telemetry..." }: { message?: string }) {
+export function LoadingState({ message = "Loading workspace..." }: { message?: string }) {
   return (
     <div
       role="status"

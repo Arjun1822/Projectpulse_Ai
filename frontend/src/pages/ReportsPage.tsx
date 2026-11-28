@@ -10,6 +10,41 @@ import {
 } from "../services/api";
 import { Can } from "../components/Can";
 import { ErrorState, LoadingState } from "../components/AsyncStates";
+import { RiskBadge, StatusBadge } from "../components/StatusBadge";
+
+interface ReportProjectInfo {
+  code?: string;
+  name?: string;
+  status?: string;
+  methodology?: string;
+  planned_end_date?: string;
+  planned_progress?: number;
+  actual_progress?: number;
+  planned_budget?: number;
+  actual_cost_to_date?: number;
+}
+
+interface ReportPredictionInfo {
+  risk_score?: number;
+  risk_level?: string;
+  delay_probability?: number;
+}
+
+interface ReportAlertInfo {
+  id: string;
+  title: string;
+  severity: string;
+  status: string;
+  description: string;
+}
+
+interface ReportRecInfo {
+  id: string;
+  risk_factor: string;
+  priority: string;
+  status: string;
+  suggested_action: string;
+}
 
 export function ReportsPage() {
   const { activeOrganizationId } = useAuth();
@@ -52,13 +87,21 @@ export function ReportsPage() {
     URL.revokeObjectURL(url);
   };
 
+  const report = reportQuery.data;
+  const project = (report?.project as ReportProjectInfo | undefined) || {};
+  const organization = (report?.organization as { name?: string } | undefined) || {};
+  const latestPred = (report?.latest_prediction as ReportPredictionInfo | null | undefined) || null;
+  const alerts = (report?.alerts as ReportAlertInfo[] | undefined) || [];
+  const recs = (report?.recommendations as ReportRecInfo[] | undefined) || [];
+  const openAlertsCount = typeof report?.open_alerts_count === "number" ? report.open_alerts_count : 0;
+
   return (
     <div className="space-y-6">
       <div className="no-print flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Executive Risk Reports & Exports</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Risk Reports</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Inspect auditable project risk summaries and export CSV/JSON/Print artifacts.
+            Review project risk summaries and export reports to CSV, JSON, or print.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -99,19 +142,109 @@ export function ReportsPage() {
       </div>
 
       {reportQuery.isLoading ? (
-        <LoadingState message="Compiling project risk summary..." />
+        <LoadingState message="Compiling project report..." />
       ) : reportQuery.isError ? (
         <ErrorState message={getApiErrorMessage(reportQuery.error)} onRetry={() => void reportQuery.refetch()} />
-      ) : reportQuery.data ? (
-        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-          <div className="border-b border-slate-200 pb-4 dark:border-slate-800">
-            <p className="text-xs uppercase tracking-wider text-slate-500">ProjectPulse AI Formal Summary</p>
-            <h2 className="mt-1 text-xl font-bold">{(reportQuery.data.project as { name?: string })?.name}</h2>
-            <p className="text-xs text-slate-500">Generated: {String(reportQuery.data.generated_at)}</p>
+      ) : report ? (
+        <div className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-slate-500">
+                {organization.name || "Workspace"} · Project Risk Summary
+              </p>
+              <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+                {project.code ? `${project.code} · ` : ""}{project.name || "Project"}
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Generated {new Date(String(report.generated_at)).toLocaleString()}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {project.status && <StatusBadge value={project.status} />}
+              {latestPred && <RiskBadge level={latestPred.risk_level} score={latestPred.risk_score} />}
+            </div>
           </div>
-          <pre className="max-h-[480px] overflow-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-100">
-            {JSON.stringify(reportQuery.data, null, 2)}
-          </pre>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-500">Progress</p>
+              <p className="mt-1 text-xl font-bold">{Math.round(project.actual_progress ?? 0)}%</p>
+              <p className="text-xs text-slate-500">Planned {Math.round(project.planned_progress ?? 0)}%</p>
+            </div>
+            <div className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-500">Budget Spent</p>
+              <p className="mt-1 text-xl font-bold">
+                ${Number(project.actual_cost_to_date ?? 0).toLocaleString()}
+              </p>
+              <p className="text-xs text-slate-500">
+                of ${Number(project.planned_budget ?? 0).toLocaleString()} planned
+              </p>
+            </div>
+            <div className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-500">Open Alerts</p>
+              <p className="mt-1 text-xl font-bold">{openAlertsCount}</p>
+              <p className="text-xs text-slate-500">{alerts.length} total recorded</p>
+            </div>
+            <div className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <p className="text-xs font-semibold uppercase text-slate-500">Target Delivery</p>
+              <p className="mt-1 text-xl font-bold">
+                {project.planned_end_date ? new Date(project.planned_end_date).toLocaleDateString() : "—"}
+              </p>
+              <p className="text-xs capitalize text-slate-500">
+                {(project.methodology || "").replace(/_/g, " ") || "Standard"}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                Alerts ({alerts.length})
+              </h3>
+              {alerts.length === 0 ? (
+                <p className="text-xs text-slate-500">No alerts recorded for this project.</p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {alerts.map((a) => (
+                    <li key={a.id} className="rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-800">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-white">{a.title}</span>
+                        <div className="flex gap-1.5">
+                          <StatusBadge value={a.severity} />
+                          <StatusBadge value={a.status} />
+                        </div>
+                      </div>
+                      <p className="mt-1 text-slate-500 dark:text-slate-400">{a.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                Recommendations ({recs.length})
+              </h3>
+              {recs.length === 0 ? (
+                <p className="text-xs text-slate-500">No recommendations recorded for this project.</p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {recs.map((r) => (
+                    <li key={r.id} className="rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-800">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-white">{r.risk_factor}</span>
+                        <div className="flex gap-1.5">
+                          <StatusBadge value={r.priority} />
+                          <StatusBadge value={r.status} />
+                        </div>
+                      </div>
+                      <p className="mt-1 text-slate-500 dark:text-slate-400">{r.suggested_action}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         </div>
       ) : null}
     </div>

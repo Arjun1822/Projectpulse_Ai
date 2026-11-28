@@ -47,7 +47,7 @@ export function DashboardPage() {
   });
 
   if (summaryQuery.isLoading) {
-    return <LoadingState message="Loading portfolio telemetry and delay risk signals..." />;
+    return <LoadingState message="Loading dashboard..." />;
   }
 
   if (summaryQuery.isError) {
@@ -77,7 +77,7 @@ export function DashboardPage() {
             Portfolio Executive Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {activeOrganization?.name} · Real-time telemetry & baseline heuristic delay risk overview
+            {activeOrganization?.name} · Delivery progress, schedule risks, and active alerts
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -131,7 +131,7 @@ export function DashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="text-base font-semibold">Risk Level Distribution</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Projects grouped by baseline delay risk tier</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Projects grouped by current risk tier</p>
             </div>
             <Link to="/risk-analytics" className="text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400">
               Deep Dive →
@@ -157,7 +157,7 @@ export function DashboardPage() {
       {data.total_projects === 0 ? (
         <EmptyState
           title="No projects in this workspace yet"
-          description="Create your first software project to track tasks, sprints, capacity, and generate baseline delivery risk assessments."
+          description="Create your first project to track tasks, sprints, team capacity, and delivery risk."
           action={
             <Can permission="projects:create">
               <Link

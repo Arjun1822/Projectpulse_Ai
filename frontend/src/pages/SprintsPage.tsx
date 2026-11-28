@@ -58,7 +58,7 @@ export function SprintsPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Sprint Execution & Velocity</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Monitor story point burn and completion ratios feeding delay risk telemetry.
+          Monitor sprint velocity and story point completion across projects.
         </p>
       </div>
 

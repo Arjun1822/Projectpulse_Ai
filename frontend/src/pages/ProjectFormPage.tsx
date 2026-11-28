@@ -141,7 +141,7 @@ export function ProjectFormPage() {
   };
 
   if (isEdit && existingQuery.isLoading) {
-    return <LoadingState message="Loading project attributes..." />;
+    return <LoadingState message="Loading project details..." />;
   }
 
   return (
@@ -158,7 +158,7 @@ export function ProjectFormPage() {
             {isEdit ? "Edit Project" : "Create New Project"}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Configure release baselines, budget, and schedule expectations.
+            Set project scope, budget, and target delivery dates.
           </p>
         </div>
       </div>

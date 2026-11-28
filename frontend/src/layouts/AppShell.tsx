@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Activity,
   AlertTriangle,
   BarChart3,
   Bell,
@@ -72,7 +71,7 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    section: "Workspace & RBAC",
+    section: "Workspace & Admin",
     items: [
       { label: "Teams", to: "/teams", icon: UserCheck, permission: "users:read" },
       { label: "Jira Integrations", to: "/integrations", icon: Link2, permission: "integrations:read" },
@@ -230,12 +229,6 @@ export function AppShell() {
           </div>
         </div>
         {renderSidebarLinks()}
-        <div className="border-t border-slate-200 p-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <div className="flex items-center gap-2">
-            <Activity className="h-3.5 w-3.5 text-emerald-500" />
-            <span>Model: baseline-heuristic-0.1.0</span>
-          </div>
-        </div>
       </aside>
 
       {/* Mobile Drawer */}
@@ -321,7 +314,7 @@ export function AppShell() {
 
             {currentRole && (
               <span className="hidden rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-700 md:inline-block dark:bg-slate-800 dark:text-slate-300">
-                {currentRole}
+                {currentRole.replace(/_/g, " ")}
               </span>
             )}
 
@@ -410,7 +403,7 @@ export function AppShell() {
                 <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
                   <div className="border-b border-slate-100 px-3 py-2 text-xs dark:border-slate-800">
                     <p className="font-semibold text-slate-900 dark:text-white">{user?.full_name}</p>
-                    <p className="text-slate-500">{currentRole || "Member"}</p>
+                    <p className="text-slate-500">{currentRole ? currentRole.replace(/_/g, " ") : "Member"}</p>
                   </div>
                   <Link
                     to="/profile"

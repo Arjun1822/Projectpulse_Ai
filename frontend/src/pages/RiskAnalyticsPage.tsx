@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Info, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import {
   fetchOrgPredictionsApi,
@@ -44,7 +44,7 @@ export function RiskAnalyticsPage() {
   });
 
   if (projectsQuery.isLoading || predsQuery.isLoading) {
-    return <LoadingState message="Analyzing delay risk telemetry across projects..." />;
+    return <LoadingState message="Loading risk analytics..." />;
   }
   if (projectsQuery.isError) {
     return <ErrorState message={getApiErrorMessage(projectsQuery.error)} onRetry={() => void projectsQuery.refetch()} />;
@@ -63,17 +63,11 @@ export function RiskAnalyticsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Risk Analytics & Explainability</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Transparent breakdown of schedule slippage drivers across the portfolio.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
-          <Info className="h-4 w-4 shrink-0" />
-          <span>Active Scorer: <code>baseline-heuristic-0.1.0</code> (Deterministic telemetry baseline; ML training runs in Phase 5)</span>
-        </div>
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Risk Analytics</h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          Schedule risk distribution and top contributing factors across your projects.
+        </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -113,13 +107,13 @@ export function RiskAnalyticsPage() {
           {activePred ? (
             <DriverContributionsBarChart drivers={activePred.risk_drivers} />
           ) : (
-            <p className="py-12 text-center text-sm text-slate-500">Select a scored project to inspect feature contributions.</p>
+            <p className="py-12 text-center text-sm text-slate-500">Select a project to view its risk drivers.</p>
           )}
         </section>
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="mb-3 text-base font-semibold">Portfolio Delay Risk Leaderboard</h2>
+        <h2 className="mb-3 text-base font-semibold">Project Risk Overview</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-800">

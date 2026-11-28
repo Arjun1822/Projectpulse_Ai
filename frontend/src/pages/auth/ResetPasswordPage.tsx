@@ -52,7 +52,7 @@ export function ResetPasswordPage() {
         </div>
         <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">Reset password</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Existing refresh sessions will be revoked upon password update.
+          Enter your reset token and choose a new password.
         </p>
 
         {error && (

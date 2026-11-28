@@ -37,7 +37,7 @@ export function ForgotPasswordPage() {
         </div>
         <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">Forgot password</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Request a single-use password reset token linked to your account.
+          Enter your account email to request a password reset.
         </p>
 
         {error && (
@@ -54,7 +54,7 @@ export function ForgotPasswordPage() {
             </div>
             {result.token && (
               <div className="rounded-lg border border-emerald-300 bg-white p-3 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
-                <p className="font-semibold">Local Development Reset Token Preview:</p>
+                <p className="font-semibold">Reset Token:</p>
                 <code className="mt-1 block break-all text-[11px]">{result.token}</code>
                 <Link
                   to={`/reset-password?token=${encodeURIComponent(result.token)}`}

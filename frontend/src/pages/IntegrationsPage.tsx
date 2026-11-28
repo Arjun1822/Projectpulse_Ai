@@ -55,9 +55,9 @@ export function IntegrationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Jira Cloud & External Integrations</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Jira Integration</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Manage external issue-tracker endpoints. Live remote pulls require Atlassian OAuth credentials outside this local environment.
+          Configure Jira Cloud project connection settings and validate integration status.
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export function IntegrationsPage() {
                   onClick={() => syncMutation.mutate()}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700"
                 >
-                  <RefreshCw className="h-3.5 w-3.5" /> Validate / Dry-Run Sync
+                  <RefreshCw className="h-3.5 w-3.5" /> Validate Connection
                 </button>
               </Can>
             </div>

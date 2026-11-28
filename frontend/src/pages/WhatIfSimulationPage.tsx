@@ -45,7 +45,7 @@ export function WhatIfSimulationPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">What-If Risk Simulator</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Model hypothetical staffing, scope reduction, and blocker-clearing interventions before committing changes.
+          Simulate how staffing, scope reduction, and blocker changes affect project delivery risk.
         </p>
       </div>
 
@@ -125,7 +125,7 @@ export function WhatIfSimulationPage() {
           ) : (
             <div className="space-y-5">
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
-                {result.hypothetical_disclaimer}
+                Hypothetical scenario only — simulation results are not saved to the project.
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-800">

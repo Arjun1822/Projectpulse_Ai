@@ -66,9 +66,9 @@ export function TeamsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Team Assignments & Scoped Access</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Project Teams</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Control which organization members are assigned to each project roster.
+            Manage which workspace members are assigned to each project.
           </p>
         </div>
         <select
@@ -123,6 +123,7 @@ export function TeamsPage() {
         <ErrorState message={getApiErrorMessage(projMembersQuery.error)} />
       ) : (
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-950">
               <tr>
@@ -137,7 +138,7 @@ export function TeamsPage() {
                 <tr key={pm.id}>
                   <td className="px-4 py-3 font-medium">{pm.full_name}</td>
                   <td className="px-4 py-3 text-xs text-slate-500">{pm.email}</td>
-                  <td className="px-4 py-3 font-mono text-xs">{pm.project_role}</td>
+                  <td className="px-4 py-3 text-xs font-medium">{pm.project_role.replace(/_/g, " ")}</td>
                   <td className="px-4 py-3 text-right">
                     <Can permission="projects:update">
                       <button
@@ -153,6 +154,7 @@ export function TeamsPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

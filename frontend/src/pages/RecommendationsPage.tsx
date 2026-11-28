@@ -35,7 +35,7 @@ export function RecommendationsPage() {
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["org-recommendations", activeOrganizationId] }),
   });
 
-  if (recsQuery.isLoading) return <LoadingState message="Loading mitigation recommendations..." />;
+  if (recsQuery.isLoading) return <LoadingState message="Loading recommendations..." />;
   if (recsQuery.isError) return <ErrorState message={getApiErrorMessage(recsQuery.error)} onRetry={() => void recsQuery.refetch()} />;
 
   const projMap = Object.fromEntries((projectsQuery.data?.items || []).map((p) => [p.id, p]));
@@ -46,7 +46,7 @@ export function RecommendationsPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Mitigation Recommendations</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Actionable remediation steps prioritized by schedule risk factor contribution.
+          Suggested actions prioritized by impact on project delivery risk.
         </p>
       </div>
 

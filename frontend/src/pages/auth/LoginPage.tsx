@@ -11,7 +11,6 @@ import {
   Gauge,
   KeyRound,
   Loader2,
-  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { getDevDemoAccounts, isClientDemoAccountsBuildAllowed } from "../../config/devDemoAccounts";
@@ -80,7 +79,7 @@ export function LoginPage() {
     setServerError(null);
     setValue("email", email, { shouldValidate: true, shouldDirty: true });
     setValue("password", password, { shouldValidate: true, shouldDirty: true });
-    setSelectedNotice(`Credentials populated for ${email} (${roleLabel}). Click Sign In to authenticate.`);
+    setSelectedNotice(`Credentials filled for ${email} (${roleLabel.replace(/_/g, " ")}). Click Sign In to continue.`);
   };
 
   return (
@@ -98,16 +97,7 @@ export function LoginPage() {
               Predict Release Delays Before Deadlines Slip
             </h1>
             <p className="mt-3 text-sm text-slate-300">
-              Multi-tenant software delivery monitoring with deterministic baseline risk telemetry, early warnings, and granular 6-role RBAC.
-            </p>
-          </div>
-          <div className="mt-8 space-y-2 rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
-            <div className="flex items-center gap-2 font-semibold text-white">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              Server-Enforced RBAC
-            </div>
-            <p>
-              All workspace roles and permissions are verified directly by FastAPI & MySQL on every request.
+              Track delivery progress, spot schedule risks early, and keep projects on deadline across your teams.
             </p>
           </div>
         </div>
@@ -205,9 +195,6 @@ export function LoginPage() {
 
               {demoExpanded && (
                 <div className="space-y-2 border-t border-amber-200 px-4 py-3 dark:border-amber-800/60">
-                  <p className="text-[11px] text-amber-900 dark:text-amber-300">
-                    Development-only seeded MySQL accounts. Clicking <strong>Use Account</strong> fills the login form; click <strong>Sign In</strong> to authenticate via FastAPI.
-                  </p>
                   <ul className="space-y-2">
                     {demoAccounts.map((acc) => (
                       <li

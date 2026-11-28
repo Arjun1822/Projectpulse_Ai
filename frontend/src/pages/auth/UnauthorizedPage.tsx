@@ -1,11 +1,9 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ShieldOff } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 export function UnauthorizedPage() {
   const { currentRole, activeOrganization } = useAuth();
-  const location = useLocation();
-  const state = location.state as { missingPermission?: string; from?: string } | null;
 
   return (
     <div className="flex min-h-[75vh] items-center justify-center p-4">
@@ -15,14 +13,9 @@ export function UnauthorizedPage() {
         </div>
         <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">403 · Access Restricted</h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-          Your current workspace role ({currentRole || "None"} in{" "}
-          {activeOrganization?.name || "this organization"}) lacks permission to access this screen.
+          Your current role ({currentRole ? currentRole.replace(/_/g, " ") : "Member"} in{" "}
+          {activeOrganization?.name || "this workspace"}) does not have permission to view this page.
         </p>
-        {state?.missingPermission && (
-          <p className="mt-2 rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            Required permission: {state.missingPermission}
-          </p>
-        )}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/dashboard"
@@ -34,7 +27,7 @@ export function UnauthorizedPage() {
             to="/profile"
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            View My Permissions
+            View My Access
           </Link>
         </div>
       </div>

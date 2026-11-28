@@ -103,9 +103,9 @@ export function UsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">User & Membership Administration</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Users &amp; Memberships</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Invite workspace members, assign RBAC roles, or deactivate access with server-enforced privilege checks.
+          Invite team members, assign roles, and manage workspace access.
         </p>
       </div>
 

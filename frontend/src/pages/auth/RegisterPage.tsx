@@ -71,7 +71,7 @@ export function RegisterPage() {
           Create your workspace
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Your first account becomes <span className="font-semibold">ORGANIZATION_OWNER</span> for the new tenant.
+          Set up a new organization workspace for your team.
         </p>
 
         {serverError && (
@@ -169,7 +169,7 @@ export function RegisterPage() {
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
           >
             {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
-            {isSubmitting ? "Provisioning workspace..." : "Create Account & Workspace"}
+            {isSubmitting ? "Creating workspace..." : "Create Account & Workspace"}
           </button>
         </form>
 

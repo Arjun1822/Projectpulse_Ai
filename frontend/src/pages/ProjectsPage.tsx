@@ -53,7 +53,7 @@ export function ProjectsPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Projects</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Search, filter, and monitor release delivery trajectories.
+            Search, filter, and monitor active project timelines.
           </p>
         </div>
         <Can permission="projects:create">
@@ -130,13 +130,13 @@ export function ProjectsPage() {
       </div>
 
       {projectsQuery.isLoading ? (
-        <LoadingState message="Fetching organization projects..." />
+        <LoadingState message="Loading projects..." />
       ) : projectsQuery.isError ? (
         <ErrorState message={getApiErrorMessage(projectsQuery.error)} onRetry={() => void projectsQuery.refetch()} />
       ) : (projectsQuery.data?.items.length || 0) === 0 ? (
         <EmptyState
           title="No matching projects found"
-          description="Adjust your search or filters, or create a new software project to track."
+          description="Adjust your search or filters, or create a new project."
         />
       ) : (
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -148,7 +148,7 @@ export function ProjectsPage() {
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Progress vs Plan</th>
                   <th className="px-4 py-3">Deadline</th>
-                  <th className="px-4 py-3">Baseline Risk</th>
+                  <th className="px-4 py-3">Risk</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>

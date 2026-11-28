@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { Cpu } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { fetchOrgPredictionsApi, fetchProjectsApi, getApiErrorMessage } from "../services/api";
 import { EmptyState, ErrorState, LoadingState } from "../components/AsyncStates";
@@ -20,7 +19,7 @@ export function PredictionsPage() {
     enabled: Boolean(activeOrganizationId),
   });
 
-  if (predsQuery.isLoading) return <LoadingState message="Loading prediction history..." />;
+  if (predsQuery.isLoading) return <LoadingState message="Loading risk assessments..." />;
   if (predsQuery.isError) return <ErrorState message={getApiErrorMessage(predsQuery.error)} onRetry={() => void predsQuery.refetch()} />;
 
   const projMap = Object.fromEntries((projectsQuery.data?.items || []).map((p) => [p.id, p]));
@@ -31,12 +30,12 @@ export function PredictionsPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Prediction History</h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Immutable log of delay risk probability assessments with model lineage and feature explanations.
+          Historical record of project delay risk assessments and primary risk drivers.
         </p>
       </div>
 
       {items.length === 0 ? (
-        <EmptyState title="No predictions recorded" description="Run a prediction from a project detail page to log its risk trajectory." />
+        <EmptyState title="No assessments recorded" description="Run a risk assessment from a project detail page to log its history." />
       ) : (
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
@@ -47,7 +46,6 @@ export function PredictionsPage() {
                   <th className="px-4 py-3">Project</th>
                   <th className="px-4 py-3">Delay Prob.</th>
                   <th className="px-4 py-3">Risk Level</th>
-                  <th className="px-4 py-3">Model / Engine</th>
                   <th className="px-4 py-3">Top Driver</th>
                 </tr>
               </thead>
@@ -62,17 +60,8 @@ export function PredictionsPage() {
                       </td>
                       <td className="px-4 py-3 font-mono text-xs">{Math.round(p.delay_probability * 100)}%</td>
                       <td className="px-4 py-3"><RiskBadge level={p.risk_level} score={p.risk_score} /></td>
-                      <td className="px-4 py-3 text-xs">
-                        <span className="inline-flex items-center gap-1 font-mono">
-                          <Cpu className="h-3.5 w-3.5 text-slate-400" />
-                          {p.model_version}
-                        </span>
-                        <p className="text-[11px] text-slate-400">
-                          {p.is_ml_model ? "Trained ML" : "Baseline Heuristic"} · {p.data_freshness}
-                        </p>
-                      </td>
-                      <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
-                        {topDriver ? `${topDriver.feature_name} (${topDriver.contribution_score.toFixed(2)})` : "—"}
+                      <td className="px-4 py-3 text-xs capitalize text-slate-600 dark:text-slate-300">
+                        {topDriver ? `${topDriver.feature_name.replace(/_/g, " ")} (${topDriver.contribution_score.toFixed(2)})` : "—"}
                       </td>
                     </tr>
                   );

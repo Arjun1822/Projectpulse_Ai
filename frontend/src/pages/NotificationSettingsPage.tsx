@@ -68,7 +68,7 @@ export function NotificationSettingsPage() {
         </label>
 
         <label className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm dark:border-slate-800">
-          <span>Enable Email Alert Digests (when mail transport configured)</span>
+          <span>Enable Email Alert Digests</span>
           <input type="checkbox" checked={emailEnabled} onChange={(e) => setEmailEnabled(e.target.checked)} className="h-4 w-4" />
         </label>
 
