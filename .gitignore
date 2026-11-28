@@ -1,0 +1,54 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node.js / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+playwright-report/
+test-results/
+
+# Generated datasets and large ML artifacts (keep folder .gitkeep files)
+machine_learning/datasets/raw/*
+!machine_learning/datasets/raw/.gitkeep
+machine_learning/datasets/processed/*
+!machine_learning/datasets/processed/.gitkeep
+machine_learning/datasets/synthetic/*
+!machine_learning/datasets/synthetic/.gitkeep
+machine_learning/saved_models/*
+!machine_learning/saved_models/.gitkeep
+*.joblib
+*.pkl
+*.parquet
+machine_learning/datasets/**/*.csv
+machine_learning/datasets/**/*.xlsx
+reports_output/
+
+# Logs & temporary files
+logs/
+*.log
+*.tmp
+*_results.txt
+tmp_*.py
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
